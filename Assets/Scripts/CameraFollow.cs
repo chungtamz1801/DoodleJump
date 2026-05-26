@@ -6,6 +6,12 @@ using UnityEngine;
 public class CameraFollow : MonoBehaviour
 {
     public Transform target;
+    public LevelGenerator levelGenerator;
+    private Camera currentCamera;
+    void Start()
+    {
+        currentCamera = GetComponent<Camera>();
+    }
 
     void Update()
     {
@@ -13,6 +19,7 @@ public class CameraFollow : MonoBehaviour
         {
             Vector3 newPos = new Vector3(transform.position.x,target.position.y,transform.position.z);
             transform.position = newPos;
+            levelGenerator.RefreshPlatform(transform.position.y - currentCamera.orthographicSize);
         }
     }
 }
